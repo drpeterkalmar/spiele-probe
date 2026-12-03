@@ -19,3 +19,14 @@ Stufen: `?q=mittel` (Standard), `?q=handy`, `?q=niedrig`, `?q=hoch`.
 | three.js r186 | `wiese-tal/lib/` | MIT (`THREE_LICENSE.txt` dort) |
 
 Herkunft im Einzelnen: `wiese-tal/tal/ref/HERKUNFT.md`.
+
+## stuntbahn-ff – Stuntbahn mit dem Zeichner von Fast & Fable
+
+Stand: Zweig `sb2` der Stuntbahn, Commit `d743970`. Aufruf mit `?ff=1` (ohne den Schalter zeichnet die Stuntbahn selbst).
+Fahrbar ist die Strecke 4711-2-gp („Heulende Wirbelbahn“); Gegner, Geist und Effekte fehlen im neuen Bild.
+Schalter: `ffscale=0.3…1` interne Auflösung, `fffps=30` Bildrate deckeln, `ffq=0…3` Grafikstufe.
+
+| Teil | Herkunft |
+|---|---|
+| Strecke, Physik, Steuerung, Kamera, Oberfläche, Ton | [Stuntbahn](https://github.com/drpeterkalmar/stuntbahn) (Fassung 0.22.0, eigene Arbeit; Assets CC0, siehe `stuntbahn-ff/assets/LICENSES.md`) |
+| Zeichner (Renderer, Shader, Himmel, Wetter, Automodelle, Bäume) | **Fast & Fable** von Chris Benjaminsen, [compo.tv/w/fast-fable](https://compo.tv/w/fast-fable), Fassung 10, Spielversion 1.151. compo.tv erlaubt Remixe, wenn sie auf das Werk verweisen; der Verweis steht in der Ecke des Bildes und hier. Die Seite `stuntbahn-ff/ff/proto/S2/out/index.html` enthält das Original mit einer Patch-Kette (Quelle: Zweig `sb2`, `ff/`). |
