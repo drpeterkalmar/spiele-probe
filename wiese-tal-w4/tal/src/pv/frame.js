@@ -512,6 +512,7 @@ export function createFrame(renderer, field, { samples = 4, fireScale = 0.5, blo
     head +
       /* glsl */ `
     uniform sampler2D tHdr, tBloom; uniform float uBloom, uExposure, uVignette, uPaint, uInk, uInkW, uInkK; uniform vec2 uPaintTexel; uniform highp sampler2D tDepth;
+    uniform float uTalSat, uTalKon; uniform vec3 uTalTint, uTalLift; // TAL W4: Farbabgleich je Welt (Standard: 1, 1, (1,1,1), 0 = unverändert)
     // The frame as paint: round each point, four overlapping patches; the calmest of them gives its colour. Edges
     // stay where they are and everything between them goes flat, as a loaded brush leaves it.
     vec3 painted(vec2 uv) {
@@ -584,6 +585,11 @@ export function createFrame(renderer, field, { samples = 4, fireScale = 0.5, blo
       vec2 d = vUv - 0.5;
       c *= 1.0 - uVignette * dot(d, d) * 1.6;
       c *= uExposure;
+      // TAL W4: Farbabgleich (Kontrast um 0,12 linear); helle Lichter (Glühwürmchen, Laterne, Mond, Ziele) behalten ihre Farbe
+      // (r4: Lichthöfe wurden durch Entsättigung + kühle Tönung khaki-grün → warme Lichter (Rot deutlich über Blau) ausgenommen)
+      { float tl = dot(c, vec3(0.2126, 0.7152, 0.0722)); vec3 cg = max(mix(vec3(tl), c, uTalSat) * uTalTint, 0.0); if (uTalKon != 1.0) cg = pow(cg / 0.12, vec3(uTalKon)) * 0.12;
+        float tw = smoothstep(0.15, 0.5, (c.r - c.b) / max(c.r, 1e-4)) * smoothstep(0.03, 0.2, tl);
+        c = mix(cg + uTalLift, c, max(tw, smoothstep(0.45, 1.4, tl))); }
       // a painter's curve: what is below white stays as it was mixed, and only the brightest lights are eased in
       vec3 hi = max(c - 0.62, 0.0);
       c = min(c, 0.62) + 0.38 * (1.0 - exp(-hi / 0.38));
@@ -592,7 +598,7 @@ export function createFrame(renderer, field, { samples = 4, fireScale = 0.5, blo
       float n = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
       outC = vec4(c + (n - 0.5) / 255.0, 1.0);
     }`,
-    { tHdr: { value: rtComposite.texture }, tBloom: { value: rtUp[0].texture }, uBloom: { value: bloom }, uExposure: { value: exposure }, uVignette: { value: 0.14 }, uPaint: { value: 0 }, uInk: { value: 1 }, uInkW: { value: 0 }, uInkK: { value: 0.92 }, tDepth: { value: depth }, uPaintTexel: { value: new THREE.Vector2(1, 1) } },
+    { tHdr: { value: rtComposite.texture }, tBloom: { value: rtUp[0].texture }, uBloom: { value: bloom }, uExposure: { value: exposure }, uVignette: { value: 0.14 }, uPaint: { value: 0 }, uInk: { value: 1 }, uInkW: { value: 0 }, uInkK: { value: 0.92 }, tDepth: { value: depth }, uPaintTexel: { value: new THREE.Vector2(1, 1) }, uTalSat: { value: 1 }, uTalKon: { value: 1 }, uTalTint: { value: new THREE.Vector3(1, 1, 1) }, uTalLift: { value: new THREE.Vector3(0, 0, 0) } },
   );
 
   field.renderer = renderer;
@@ -639,6 +645,7 @@ export function createFrame(renderer, field, { samples = 4, fireScale = 0.5, blo
     ink: true, // TAL
     inkW: 0, // TAL W3: Breite der Tusche-Linie in Bildpunkten (0 = Original)
     inkK: 0.92, // TAL W3: Deckkraft der Tusche-Linie (Original 0,92)
+    grade: null, // TAL W4: Farbabgleich { sat, tint: [r, g, b], lift: [r, g, b] } (null = unverändert)
     alwaysCompose: false, // TAL: true = Verhalten wie im Original (Zusammensetz-Pass immer)
     particles,
     /** A flame to carry: set .position (its foot) and .size (its height in metres, 0 for none). */
@@ -714,6 +721,7 @@ export function createFrame(renderer, field, { samples = 4, fireScale = 0.5, blo
       finalMaterial.uniforms.uBloom.value = frame.bloom;
       finalMaterial.uniforms.uExposure.value = frame.exposure;
       finalMaterial.uniforms.uPaint.value = frame.paint ?? 0;
+      { const g = frame.grade, fu = finalMaterial.uniforms; fu.uTalSat.value = g ? g.sat : 1; fu.uTalKon.value = g && g.kon ? g.kon : 1; if (g) { fu.uTalTint.value.fromArray(g.tint); fu.uTalLift.value.fromArray(g.lift); } else { fu.uTalTint.value.set(1, 1, 1); fu.uTalLift.value.set(0, 0, 0); } } // TAL W4
       finalMaterial.uniforms.uPaintTexel.value.set(1 / size.x, 1 / size.y);
       pass(finalMaterial, null);
     },

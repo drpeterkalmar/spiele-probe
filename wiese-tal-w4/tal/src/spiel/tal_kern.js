@@ -26,6 +26,7 @@ import { fromValley, heightAt, HERO, paint, START, TARN } from '../../ref/painte
 import { G } from '../../../js/engine/gfx.js';
 import { setzeOrt, setzeSee, spielModus, ORT } from './terrain_tal.js';
 import { W3, U as U3, pvPatch, markiereSpiel, toonErsatz, figurLichtW3, anwenden, proBild } from './tal_w3.js';
+import { W4, U4, art as w4Art, stimmung, himmelPatch, baumPatch, figurNacht, blumenLichtSetzen, objekteAnwenden } from './tal_w4.js';
 
 const Q = new URLSearchParams(location.search);
 
@@ -113,6 +114,11 @@ K.w3 = (an) => {
 };
 Object.defineProperty(K, 'w3an', { get: () => W3.an, enumerable: true });
 K.W3 = W3;
+// W4: die fünf Welten (Stimmung je Welt); ?w4=0 = Stand W3; zur Laufzeit __talKern.w4(an) und __talKern.w4fein({...})
+K.w4 = (an) => { W4.an = !!an; setHour(K.stunde); objekteAnwenden(K); return W4.an; };
+K.w4fein = (o) => { Object.assign(W4, o || {}); setHour(K.stunde); objekteAnwenden(K); return { ...W4 }; };
+Object.defineProperty(K, 'w4an', { get: () => W4.an, enumerable: true });
+K.W4 = W4; K.U4 = U4;
 spielModus();
 /** Diagnose: Dreiecke je Teil des Tals (Instanzen × Dreiecke, ohne Sichtkegel-Test), größte zuerst */
 K.dreiecke = () => {
@@ -137,7 +143,8 @@ export function setzeWelt(id) {
   K.welt = WELT_ORTE[id] ? id : 'wiese';
   const [x, z] = fromValley(o.uv[0], o.uv[1]);
   setzeOrt(x, z, K.field ? K.field.heightAt : heightAt);
-  if (o.see) { ORT.x = TARN.at[0]; ORT.z = TARN.at[1]; ORT.y = TARN.level; setzeSee(o.see); } else setzeSee(null);
+  // W4 (2): Spiel-Teich kleiner (W4.teichR) → der Start (Spiel: Radius + 14 m) liegt näher am See, der See groß im Bild
+  if (o.see) { ORT.x = TARN.at[0]; ORT.z = TARN.at[1]; ORT.y = TARN.level; setzeSee(W4.an && W4.teichR > 0 ? { ...o.see, r: W4.teichR } : o.see); } else setzeSee(null);
   K.stunde = Q.has('stunde') ? Number(Q.get('stunde')) : o.stunde;
   if (K.sky) setHour(K.stunde);
   return ORT;
@@ -171,6 +178,8 @@ export function figurLicht(w) {
   G.uHimmel.value = 0;
   G.uWaterY.value = w.terrain && w.terrain.pond ? 0 : -99;
   G.uNight.value = 0;
+  figurNacht(G); // W4: in der Nacht etwas gedämpft
+  blumenLichtSetzen(G); // W4: Blumen/Bank in der Nacht dunkler als die Figur
 }
 let weltDef = null;
 export function merkeWeltDef(w) { weltDef = w; }
@@ -179,9 +188,20 @@ export function setHour(h) {
   const { sky, trees, field } = K;
   if (!sky) return;
   const t0 = performance.now();
-  sky.setHour(Math.min(SUNSET, Math.max(12, h))); // (neue Stunde: der Spender malt die Wolken-Würfelkarte neu)
-  trees.cast(sky.sunDir);
+  const a = w4Art(K.welt);
+  // W4 (5): Morgen = Sonnenhöhe/Farben einer späteren Spender-Stunde, Richtung gespiegelt (tal_w4.js morgenStimmung)
+  const hh = Math.min(SUNSET, Math.max(12, a === 'morgen' && !Q.has('stunde') ? W4.morgenStunde : h));
+  // W4: Stimmung je Welt (Nacht) über dem Spender-Stand dieser Stunde. Die Wolken-Würfelkarte wird je Weltwechsel genau
+  // EINMAL gemalt (Schlüssel Stunde + Stimmung), wie bisher bei jeder neuen Stunde; nie je Bild.
+  const sp = K.skyParts;
+  if (sp) sp.drawn = hh; // sky.setHour malt dann nicht selbst
+  sky.setHour(hh);
+  const lichtDir = stimmung(K, a);
+  const key = hh + '|' + (a || '');
+  if (sp && K.wolkenKey !== key) { sky.clouds.drawAll(); K.wolkenKey = key; }
+  trees.cast(lichtDir || sky.sunDir);
   figurLicht(weltDef);
+  objekteAnwenden(K);
   K.stundeMs = Math.round(performance.now() - t0);
   void field;
 }
@@ -361,6 +381,7 @@ async function bau(renderer) {
   frame.scale = S.skala;
   frame.ink = !!S.tusche;
   const sky = createSky(renderer, field, { parts: skyParts });
+  K.skyParts = skyParts; // W4: Wolken genau einmal je Weltwechsel malen (setHour)
   const trees = createTrees(field, { cards: S.karten });
   const farWoods = K.farWoods = createFarWoods(field);
   const horizont = createHorizon(field, EXTENT / 2), see = createTarn(field, sky), steine = createStones(field).group;
@@ -380,6 +401,8 @@ async function bau(renderer) {
     }
   }
   K.timings.w3Materialien = pvPatch(scene); // W3: Kontaktschatten im Boden des Tals
+  K.timings.w4Himmel = himmelPatch(sky.mesh.material); // W4: Rest des Abendrots, Sterne, Mond (nur in der Nacht wirksam)
+  K.timings.w4Baeume = baumPatch(trees.group); // W4: Kirschblüten-Hain (nur dort wirksam)
   anwenden(K);
   mark('bau');
   // ab hier: gebackener Boden für das Spiel (Ort neu, gleiche Welt)
@@ -387,6 +410,7 @@ async function bau(renderer) {
   await stage('Berge werden gemalt …', 0.6);
   await skyReady;
   mark('himmelWarten');
+  K.wolkenKey = Math.min(SUNSET, Math.max(12, K.stunde)) + '|'; // W4: skyParts.light hat die Tag-Wolken dieser Stunde schon gemalt
   K.sky = sky; K.trees = trees;
   setHour(K.stunde);
   field.setWind(wind.angle, wind.speed);
