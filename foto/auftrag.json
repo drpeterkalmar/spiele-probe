@@ -1,50 +1,37 @@
 {
- "id": "w4-bogen-174822",
+ "id": "w5-r1-basis-180047",
  "url": "https://drpeterkalmar.github.io/spiele-probe/wiese-talspiel/?welt=tal&q=handy&nosw&bild&tonlos",
- "bedingung": "window.__talKern&&__talKern.fertig===true&&window.__game&&window.__app&&__app.frames>2",
- "warte_s": 60,
- "abstand_ms": 1200,
+ "bedingung": "document.readyState==='complete'&&!!window.__talKern&&performance.now()>6000",
+ "warte_s": 40,
+ "abstand_ms": 300,
  "breite": 844,
  "hoehe": 390,
  "dpr": 1.5,
  "handy": true,
- "qualitaet": 0.9,
- "quelle": "canvas",
+ "qualitaet": 0.8,
+ "quelle": "seite",
  "schritte": [
   {
-   "name": "wiese_start",
-   "vor": "(()=>{document.head.insertAdjacentHTML('beforeend','<style>#hint,#toast,.mtoast{display:none!important}</style>');\n__app.progress.cur||(__app.progress.create('Testkind'),__app.setLookFromProfile());\nwindow.W4h={log:[],\nstopp(){__game.freeze(true);__app.darst.bereit=false;const c=__app.camera;W4h.cam={p:c.position.clone(),q:c.quaternion.clone(),f:c.fov};return true},\nweiter(){__game.freeze(false);window.__ts=0;window.__w3a=null;return 1},\nproj(v){const q=v.clone().project(__app.camera);return [Math.round((q.x+1)/2*innerWidth),Math.round((1-q.y)/2*innerHeight)]},\nvor(d,h){const g=__app.game,pl=__app.player,p=g.guideTarget();if(!p)return 'kein Ziel';const dx=p.x-pl.pos.x,dz=p.z-pl.pos.z,L=Math.hypot(dx,dz)||1;const v=pl.pos.clone().set(p.x-dx/L*d,p.y+h,p.z-dz/L*d);pl.reset(v,Math.atan2(dx,dz));window.__t0=__app.t;return 1},\nmerk(n){const K=__talKern,c=__app.camera,m=K.U4.uTalMond.value,v=c.position.clone();v.x+=m.x*800;v.y+=m.y*800;v.z+=m.z*800;\nconst t=__app.game.guideTarget&&__app.game.guideTarget(),b=__app.world.benchPos,dir=c.getWorldDirection(c.position.clone());\nW4h.log.push([n,K.proBild.calls,K.proBild.tris,K.w4an?1:0,K.U4.uTalNacht.value?W4h.proj(v):0,t?W4h.proj(t):0,b?W4h.proj(b):0,[dir.x,dir.z].map(x=>+x.toFixed(2))]);return 1}};\n__game.start('1-1','leicht');return 1})()",
-   "bedingung": "__game.state().level==='1-1'&&__game.state().game==='play'&&(window.__ts=window.__ts||__app.t)&&__app.t>window.__ts+1.5&&W4h.stopp()",
-   "warte_s": 20
+   "name": "bau_erst",
+   "vor": "(window.W5m={sammle(){try{const K=__talKern,r=__app.renderer,gl=r.r.getContext();const res=performance.getEntriesByType('resource');const nav=performance.getEntriesByType('navigation')[0];return {t:K.timings,jetzt:Math.round(performance.now()),hc:navigator.hardwareConcurrency,timer:!!gl.getExtension('EXT_disjoint_timer_query_webgl2'),pcomp:!!gl.getExtension('KHR_parallel_shader_compile'),res:res.length,kb:Math.round(res.reduce((s,e)=>s+(e.transferSize||0),0)/1024),kbRoh:Math.round(res.reduce((s,e)=>s+(e.decodedBodySize||0),0)/1024),dcl:nav?Math.round(nav.domContentLoadedEventEnd):null,calls:K.proBild.calls,tris:K.proBild.tris,memo:r.r.info.memory,prog:r.r.info.programs.length,teile:K.dreiecke().slice(0,6),fehler:(window.__errors||[]).slice(0,5).map(String),kf:K.fehler.slice(0,3),text:K.text,fort:K.fortschritt,lade:(document.querySelector('#loadbar,#loadTxt,.loadtxt,#load,.load')||{}).textContent||null}}catch(e){return {fehlerSammle:String(e)}}}},window.W5m.bau1={t:Math.round(performance.now()),text:__talKern.text,fort:__talKern.fortschritt},1)"
   },
   {
-   "name": "wiese_start_aus",
-   "vor": "(W4h.merk('wiese_start'),__talKern.w4(false),1)"
+   "name": "fertig_erst",
+   "bedingung": "__talKern.fertig===true&&__app.frames>2",
+   "warte_s": 60
   },
   {
-   "name": "sonne_start",
-   "vor": "(W4h.merk('wiese_start_aus'),__talKern.w4(true),W4h.weiter(),__game.start('2-1','leicht'),1)",
-   "bedingung": "__game.state().level==='2-1'&&__game.state().game==='play'&&(window.__ts=window.__ts||__app.t)&&__app.t>window.__ts+1.5&&W4h.stopp()",
-   "warte_s": 12
+   "name": "bau_zweit",
+   "vor": "(window.__alt=1,setTimeout(()=>location.reload(),30),(()=>{try{sessionStorage.w5erst=JSON.stringify(Object.assign(W5m.sammle(),{bau1:W5m.bau1}))}catch(e){sessionStorage.w5erst=JSON.stringify({fehler:String(e)})}})(),1)",
+   "bedingung": "!window.__alt&&!!window.__talKern&&!!window.__app&&performance.now()>2500",
+   "warte_s": 25
   },
   {
-   "name": "teich_start",
-   "vor": "(W4h.merk('sonne_start'),__talKern.w4(true),W4h.weiter(),__game.start('3-1','leicht'),1)",
-   "bedingung": "__game.state().level==='3-1'&&__game.state().game==='play'&&(window.__ts=window.__ts||__app.t)&&__app.t>window.__ts+1.5&&W4h.stopp()",
-   "warte_s": 12
-  },
-  {
-   "name": "kirsch_start",
-   "vor": "(W4h.merk('teich_start'),__talKern.w4(true),W4h.weiter(),__game.start('4-1','leicht'),1)",
-   "bedingung": "__game.state().level==='4-1'&&__game.state().game==='play'&&(window.__ts=window.__ts||__app.t)&&__app.t>window.__ts+1.5&&W4h.stopp()",
-   "warte_s": 12
-  },
-  {
-   "name": "abend_start",
-   "vor": "(W4h.merk('kirsch_start'),__talKern.w4(true),W4h.weiter(),__game.start('5-1','leicht'),1)",
-   "bedingung": "__game.state().level==='5-1'&&__game.state().game==='play'&&(window.__ts=window.__ts||__app.t)&&__app.t>window.__ts+1.5&&W4h.stopp()",
-   "warte_s": 12
+   "name": "fertig_zweit",
+   "vor": "(window.W5bau2={t:Math.round(performance.now()),text:__talKern.text,fort:__talKern.fortschritt},1)",
+   "bedingung": "__talKern.fertig===true&&__app.frames>2",
+   "warte_s": 60
   }
  ],
- "info": "(window.W4h&&W4h.merk('abend_start'),{log:(window.W4h&&W4h.log)||null,fehler:(window.__errors||[]).slice(0,5).map(String),kern:window.__talKern?{bereit:(__talKern.timings||{}).bereitMs,bau:__talKern.weltBau.map(w=>w.welt[0]+w.ms+'/'+w.stundeMs).join(' '),bauZahl:__talKern.bauZahl,fehler:(__talKern.fehler||[]).slice(0,2).map(x=>String(x).slice(0,160))}:null,zustand:__game.state().screen})"
+ "info": "(()=>{const K=__talKern,r=__app.renderer,gl=r.r.getContext();const res=performance.getEntriesByType('resource');return {erst:JSON.parse(sessionStorage.w5erst||'null'),zweit:{t:K.timings,jetzt:Math.round(performance.now()),bau2:window.W5bau2||null,res:res.length,kb:Math.round(res.reduce((s,e)=>s+(e.transferSize||0),0)/1024),ausCache:res.filter(e=>e.transferSize===0).length,calls:K.proBild.calls,tris:K.proBild.tris,prog:r.r.info.programs.length,fehler:(window.__errors||[]).slice(0,5).map(String),kf:K.fehler.slice(0,3)}}})()"
 }
