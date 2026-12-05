@@ -1,5 +1,5 @@
 {
- "id": "w5-r1-basis-180047",
+ "id": "w5-r2-basis-181920",
  "url": "https://drpeterkalmar.github.io/spiele-probe/wiese-talspiel/?welt=tal&q=handy&nosw&bild&tonlos",
  "bedingung": "document.readyState==='complete'&&!!window.__talKern&&performance.now()>6000",
  "warte_s": 40,
