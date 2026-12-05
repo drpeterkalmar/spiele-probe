@@ -1,0 +1,37 @@
+# lokale Test- und Debug-Artefakte
+tests/shots/*
+!tests/shots/final/
+tests/out/
+__pycache__/
+*.pyc
+.DS_Store
+proto*.html
+
+!tests/shots/v21/
+!tests/shots/v22/
+tests/shots/v22/*.png
+!tests/shots/v23/
+tests/shots/v23/*.png
+!tests/shots/v24/
+tests/shots/v24/**/*.png
+tests/shots/v24/*.png
+!tests/shots/v25/
+tests/shots/v25/*.png
+!tests/shots/v26/
+tests/shots/v26/*.png
+!tests/shots/v27/
+tests/shots/v27/*.png
+!tests/shots/deko/
+tests/shots/deko/*.png
+!tests/shots/technik/
+tests/shots/technik/**/*.png
+!tests/shots/v30/
+tests/shots/v30/*.png
+!tests/shots/v31/
+tests/shots/v31/*.png
+
+!tests/shots/v32/
+
+# Tal-Probe: große Fotos und Messrohdaten nicht einchecken (Pflichtfotos als JPG ≤ 300 KB)
+tal/fotos/**/*.png
+tal/out/

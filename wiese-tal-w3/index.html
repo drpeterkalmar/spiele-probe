@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffb3d1">
+<meta name="description" content="Schmetterlingswiese – ein liebevolles 3D-Flugspiel für Kinder. Fliegen, sammeln, Tierbabys besuchen.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Schmetterlingswiese">
+<title>Schmetterlingswiese</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Zweig talspiel (W2): ?welt=tal lässt das Spiel in der Welt von Painted Valley laufen – drei Spiel-Module werden auf
+  // Tal-Varianten umgeleitet (tal/src/spiel/, dazu frame.js des Spenders auf die angepasste Kopie). Ohne Schalter dieselbe
+  // Import-Map wie bisher. Nur EINE Import-Map je Dokument (ältere Handy-Browser kennen keine zweite), vor dem ersten Modul.
+  (function () {
+    var m = { three: './lib/three.module.min.js' };
+    if (/[?&]welt=tal(&|$)/.test(location.search)) {
+      m['./js/world/terrain.js'] = './tal/src/spiel/terrain_tal.js';
+      m['./js/world/world.js'] = './tal/src/spiel/world_tal.js';
+      m['./js/engine/renderer.js'] = './tal/src/spiel/renderer_tal.js';
+      m['./tal/ref/painted-valley/src/lib/frame.js'] = './tal/src/pv/frame.js';
+    }
+    document.write('<script type="importmap">' + JSON.stringify({ imports: m }) + '<\/script>');
+  })();
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="touch"></div>
+<div id="guide" aria-hidden="true">
+  <div class="gm"><div class="gb"><svg viewBox="0 0 100 100"><polygon class="st" points="50,6 60.6,31.4 88,33.6 67.1,51.6 73.5,78.4 50,64 26.5,78.4 32.9,51.6 12,33.6 39.4,31.4"/><polygon class="tip" points="41,78 59,78 50,94"/><ellipse cx="38" cy="34" rx="7" ry="4.5" fill="#fff" opacity=".75" transform="rotate(-35 38 34)"/></svg></div><i class="bdg"></i></div>
+  <div class="ge"><div class="gc"><svg viewBox="0 0 80 100"><polygon class="gh" points="2,24 18,24 36,50 18,76 2,76 20,50"/><polygon points="24,8 46,8 74,50 46,92 24,92 50,50"/></svg></div><i class="bdg"></i></div>
+</div>
+<div id="zones"><div class="z zl" data-z="L"><i>◀</i></div><div class="z zr" data-z="R"><i>▶</i></div><div class="z zu" data-z="U"><i>▲</i></div><div class="z zd" data-z="D"><i>▼</i></div></div>
+<div id="stick"><div></div></div>
+<div id="hud">
+  <div class="hudtop"><button id="bPause" class="round" aria-label="Pause">⏸️</button><div id="tasks"></div><div id="timer" class="chip">⏱️ 0</div></div>
+  <div id="combo"></div>
+  <div id="toast"></div>
+  <div id="hint"></div>
+  <div id="count"></div>
+  <button id="bShow" class="act" aria-label="Zufalls-Stunt"><b>🎪</b><span>STUNT</span><i class="cd"></i></button>
+</div>
+<div id="ui"></div>
+<noscript><p style="padding:30px;font:20px sans-serif">Bitte JavaScript aktivieren, um die Schmetterlingswiese zu spielen. 🦋</p></noscript>
+<script>
+  window.__errors = [];
+  addEventListener('error', function (e) { __errors.push(String(e.message || e)); });
+  addEventListener('unhandledrejection', function (e) { __errors.push('Promise: ' + String(e.reason && e.reason.message || e.reason)); });
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
