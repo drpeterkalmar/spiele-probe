@@ -1,1 +1,1 @@
-{"id": "gpu-1", "probe": "gpu"}
+{"id": "tal-1", "url": "https://drpeterkalmar.github.io/schmetterlingswiese/tal/?q=handy", "bedingung": "document.body.classList.contains('bereit')", "warte_s": 60, "n": 2, "abstand_ms": 3000, "breite": 844, "hoehe": 390, "handy": true, "info": "({stufe: window.__talStufe||null, fehler: (window.__errors||[]).slice(0,3).map(String), bereitMs: (window.__tal&&__tal.timings)?__tal.timings.bereitMs:null, bilder: (window.__tal&&__tal.tz)?__tal.tz.length:null})"}
