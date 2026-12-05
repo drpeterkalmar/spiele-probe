@@ -1,5 +1,5 @@
 {
- "id": "w5-start1-183030",
+ "id": "w5-r4-start1-184328",
  "url": "https://drpeterkalmar.github.io/spiele-probe/wiese-talspiel/?welt=tal&q=handy&nosw&bild&tonlos",
  "bedingung": "window.__talKern&&__talKern.fertig===true&&window.__app&&__app.frames>2",
  "warte_s": 70,
@@ -13,7 +13,9 @@
  "schritte": [
   {
    "name": "erst",
-   "vor": "(()=>{const K=__talKern,t=K.timings,w=t.w5||{},c=w.cache||{};const g=__app.renderer.r.getContext();return JSON.stringify({b:t.bereitMs,n:t.bereitSeitNavigation,bw:t.bodenWarten,bo:t.boden,ba:t.bau,hw:t.himmelWarten,sh:t.shader,vw:t.vorwaermen,hi:t.himmelMs,wk:t.bodenWorkerMs,c:Object.values(c).map(x=>x[0]).join(''),l:w.ladeMs,r:w.rechneMs,t:w.teile,vb:t.w5vorwaermBilder,hc:navigator.hardwareConcurrency,tq:!!g.getExtension('EXT_disjoint_timer_query_webgl2'),f:(window.__errors||[]).length+K.fehler.length,st:K.stufe})})()"
+   "vor": "(()=>{const K=__talKern,t=K.timings,w=t.w5||{},c=w.cache||{};const g=__app.renderer.r.getContext();return JSON.stringify({b:t.bereitMs,n:t.bereitSeitNavigation,bw:t.bodenWarten,bo:t.boden,ba:t.bau,hw:t.himmelWarten,sh:t.shader,vw:t.vorwaermen,hi:t.himmelMs,wk:t.bodenWorkerMs,c:Object.values(c).map(x=>x[0]).join(''),l:w.ladeMs,r:w.rechneMs,t:w.teile,vb:t.w5vorwaermBilder,hc:navigator.hardwareConcurrency,tq:!!g.getExtension('EXT_disjoint_timer_query_webgl2'),f:(window.__errors||[]).length+K.fehler.length,st:K.stufe})})()",
+   "bedingung": "__talKern.w5gemerkt===true||!__talKern.W5.an",
+   "warte_s": 15
   },
   {
    "name": "zweit_bau",
