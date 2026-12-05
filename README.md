@@ -30,3 +30,8 @@ Schalter: `ffscale=0.3…1` interne Auflösung, `fffps=30` Bildrate deckeln, `ff
 |---|---|
 | Strecke, Physik, Steuerung, Kamera, Oberfläche, Ton | [Stuntbahn](https://github.com/drpeterkalmar/stuntbahn) (Fassung 0.22.0, eigene Arbeit; Assets CC0, siehe `stuntbahn-ff/assets/LICENSES.md`) |
 | Zeichner (Renderer, Shader, Himmel, Wetter, Automodelle, Bäume) | **Fast & Fable** von Chris Benjaminsen, [compo.tv/w/fast-fable](https://compo.tv/w/fast-fable), Fassung 10, Spielversion 1.151. compo.tv erlaubt Remixe, wenn sie auf das Werk verweisen; der Verweis steht in der Ecke des Bildes und hier. Die Seite `stuntbahn-ff/ff/proto/S2/out/index.html` enthält das Original mit einer Patch-Kette (Quelle: Zweig `sb2`, `ff/`). |
+
+## wiese-talspiel/
+
+Das ganze Spiel Schmetterlingswiese in der Welt von Painted Valley (Zweig `talspiel` des Spiels, Stand 338c25a, Etappe W2).
+Aufruf mit `?welt=tal`; ohne den Schalter läuft das Spiel wie bisher. Herkunft und Lizenzen: `wiese-talspiel/tal/ref/HERKUNFT.md`.
