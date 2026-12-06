@@ -1,8 +1,8 @@
 {
- "id": "sb-s3-134525",
- "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/?ff=1&ffscale=0.6&ffq=2&fffps=20&seed=4712&d=3&3d=1&p=1",
- "bedingung": "(()=>{const f=window.__ff,j=f&&f.job&&f.job();return !!(f&&(f.lost!=null||(j&&(j.phase==='rueckfall'||(j.phase==='bereit'&&window.__app&&__app.ready&&__game.mode==='menu')))))})()",
- "warte_s": 150,
+ "id": "sb-s4a-162354",
+ "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/?ff=1&ffscale=0.6&ffq=2&fffps=20&seed=4711&d=2&g=1&p=1&gegner=5",
+ "bedingung": "window.__ff&&(__ff.err||__ff.lost||(__ff.bereit&&window.__app&&__app.ready))",
+ "warte_s": 70,
  "abstand_ms": 300,
  "breite": 844,
  "hoehe": 390,
@@ -12,28 +12,17 @@
  "quelle": "seite",
  "schritte": [
   {
-   "name": "start",
-   "vor": "(__game.start({autopilot:true}),1)",
-   "bedingung": "__game.race&&__game.race.state==='countdown'&&__game.race.countdown<=1.6",
-   "warte_s": 12
-  },
-  {
-   "name": "fahrt8",
-   "bedingung": "__game.race&&__game.race.time>=8",
+   "name": "gegner5",
+   "vor": "(window.__noShow=true,__game.store.settings.assist='medium',__game.store.settings.ghost=true,__game.store.settings.cam='chase',__game.start({autopilot:true}),1)",
+   "bedingung": "__game.race&&__game.race.state==='running'&&__game.race.time>=4",
    "warte_s": 20
   },
   {
-   "name": "wechsel_sam108",
-   "vor": "(__game.toMenu(),__game.loadImported('sam-108'),1)",
-   "bedingung": "(()=>{const j=__ff.job();return !!(j&&j.key==='sam-108'&&(j.phase==='bereit'||j.phase==='rueckfall')&&__game.mode==='menu')})()",
-   "warte_s": 90
-  },
-  {
-   "name": "sam_fahrt6",
-   "vor": "(__game.start({autopilot:true}),1)",
-   "bedingung": "__game.race&&__game.race.state==='running'&&__game.race.time>=6",
-   "warte_s": 30
+   "name": "geist",
+   "vor": "(__game.sim(170),__game.toMenu(),__game.start({autopilot:false}),1)",
+   "bedingung": "__game.race&&__game.race.state==='running'&&__game.race.time>=1.6",
+   "warte_s": 25
   }
  ],
- "info": "(()=>{const f=__ff,j=f.job(),l=f.laufzeiten||[];return {job:j,laufzeiten:l.map(x=>({key:x.key,um:x.umrechnung,worker:x.worker&&x.worker.gesamt,senden:x.senden,laden:x.laden,gesamt:x.gesamt,ueb:x.uebernahme})),frames:f.frames,fps:f.fps,ms:f.ms,gpu:f.gpu,auftraege:f.auftraege,rueckfall:f.rueckfall||null,mode:__game.mode,js_mb:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,fehler:(window.__errs||window.__errors||[]).slice(0,5)}})()"
+ "info": "({ff:{bereit:__ff.bereit,frames:__ff.frames,fps:__ff.fps,ms:__ff.ms,gpu:__ff.gpu,autos:__ff.autos,karteMs:__ff.karteMs},geist:!!(__game.ghostVis&&__game.ghostVis.root.visible),zustand:(()=>{const s=__game.state();return {mode:s.mode,state:s.state,time:s.time,speed:s.speed}})(),fehler:(window.__errors||[]).slice(0,5).map(String)})"
 }
