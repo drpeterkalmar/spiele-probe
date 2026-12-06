@@ -1,5 +1,5 @@
 {
- "id": "sb-s3-132105",
+ "id": "sb-s3-134525",
  "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/?ff=1&ffscale=0.6&ffq=2&fffps=20&seed=4712&d=3&3d=1&p=1",
  "bedingung": "(()=>{const f=window.__ff,j=f&&f.job&&f.job();return !!(f&&(f.lost!=null||(j&&(j.phase==='rueckfall'||(j.phase==='bereit'&&window.__app&&__app.ready&&__game.mode==='menu')))))})()",
  "warte_s": 150,
