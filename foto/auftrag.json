@@ -1,8 +1,8 @@
 {
- "id": "sb-ffallein-120545",
- "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/ff/proto/S2/out/index.html?q=2&scale=0.6",
- "bedingung": "window.__s2&&(__s2.err||__s2.lost!=null||__s2.phase==='bereit')",
- "warte_s": 70,
+ "id": "sb-s3-132105",
+ "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/?ff=1&ffscale=0.6&ffq=2&fffps=20&seed=4712&d=3&3d=1&p=1",
+ "bedingung": "(()=>{const f=window.__ff,j=f&&f.job&&f.job();return !!(f&&(f.lost!=null||(j&&(j.phase==='rueckfall'||(j.phase==='bereit'&&window.__app&&__app.ready&&__game.mode==='menu')))))})()",
+ "warte_s": 150,
  "abstand_ms": 300,
  "breite": 844,
  "hoehe": 390,
@@ -12,10 +12,28 @@
  "quelle": "seite",
  "schritte": [
   {
-   "name": "startblick",
-   "bedingung": "true",
-   "warte_s": 2
+   "name": "start",
+   "vor": "(__game.start({autopilot:true}),1)",
+   "bedingung": "__game.race&&__game.race.state==='countdown'&&__game.race.countdown<=1.6",
+   "warte_s": 12
+  },
+  {
+   "name": "fahrt8",
+   "bedingung": "__game.race&&__game.race.time>=8",
+   "warte_s": 20
+  },
+  {
+   "name": "wechsel_sam108",
+   "vor": "(__game.toMenu(),__game.loadImported('sam-108'),1)",
+   "bedingung": "(()=>{const j=__ff.job();return !!(j&&j.key==='sam-108'&&(j.phase==='bereit'||j.phase==='rueckfall')&&__game.mode==='menu')})()",
+   "warte_s": 90
+  },
+  {
+   "name": "sam_fahrt6",
+   "vor": "(__game.start({autopilot:true}),1)",
+   "bedingung": "__game.race&&__game.race.state==='running'&&__game.race.time>=6",
+   "warte_s": 30
   }
  ],
- "info": "({s2:{phase:__s2.phase,err:__s2.err,lost:__s2.lost==null?null:__s2.lost,ffr:__s2.ffr,weltMs:__s2.weltMs,data:__s2.data,chunks:__s2.chunks,chunksDone:__s2.chunksDone,road:__s2.road,total:__s2.total,gpu:__s2.gpu,hc:__s2.hc,quality:__s2.quality},js_mb:(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null)})"
+ "info": "(()=>{const f=__ff,j=f.job(),l=f.laufzeiten||[];return {job:j,laufzeiten:l.map(x=>({key:x.key,um:x.umrechnung,worker:x.worker&&x.worker.gesamt,senden:x.senden,laden:x.laden,gesamt:x.gesamt,ueb:x.uebernahme})),frames:f.frames,fps:f.fps,ms:f.ms,gpu:f.gpu,auftraege:f.auftraege,rueckfall:f.rueckfall||null,mode:__game.mode,js_mb:performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null,fehler:(window.__errs||window.__errors||[]).slice(0,5)}})()"
 }
