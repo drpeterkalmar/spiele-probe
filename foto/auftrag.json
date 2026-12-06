@@ -1,7 +1,7 @@
 {
- "id": "sb-basis-115646",
- "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/?ff=1&ffscale=0.6&ffq=2&fffps=20",
- "bedingung": "window.__ff&&(__ff.err||__ff.lost||(__ff.bereit&&window.__app&&__app.ready))",
+ "id": "sb-ffallein-120545",
+ "url": "https://drpeterkalmar.github.io/spiele-probe/stuntbahn-sb2/ff/proto/S2/out/index.html?q=2&scale=0.6",
+ "bedingung": "window.__s2&&(__s2.err||__s2.lost!=null||__s2.phase==='bereit')",
  "warte_s": 70,
  "abstand_ms": 300,
  "breite": 844,
@@ -12,16 +12,10 @@
  "quelle": "seite",
  "schritte": [
   {
-   "name": "start",
-   "vor": "(__game.start({autopilot:true}),1)",
-   "bedingung": "__game.race&&__game.race.state==='countdown'&&__game.race.countdown<=1.6",
-   "warte_s": 12
-  },
-  {
-   "name": "fahrt5",
-   "bedingung": "__game.race&&__game.race.time>=5",
-   "warte_s": 15
+   "name": "startblick",
+   "bedingung": "true",
+   "warte_s": 2
   }
  ],
- "info": "({ff:{bereit:__ff.bereit,phase:__ff.phase,passt:__ff.passt,err:__ff.err,lost:__ff.lost,frames:__ff.frames,fps:__ff.fps,ms:__ff.ms,gpu:__ff.gpu},zustand:(()=>{const s=__game.state();return {mode:s.mode,state:s.state,time:s.time,speed:s.speed,cp:s.cp}})(),fehler:(window.__errors||[]).slice(0,5).map(String),js_mb:(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null)})"
+ "info": "({s2:{phase:__s2.phase,err:__s2.err,lost:__s2.lost==null?null:__s2.lost,ffr:__s2.ffr,weltMs:__s2.weltMs,data:__s2.data,chunks:__s2.chunks,chunksDone:__s2.chunksDone,road:__s2.road,total:__s2.total,gpu:__s2.gpu,hc:__s2.hc,quality:__s2.quality},js_mb:(performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null)})"
 }
